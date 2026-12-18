@@ -353,363 +353,539 @@
         function processSnaayaCommand(actionType, customInput = '') {
             let text = (customInput || actionType).trim();
             let lower = text.toLowerCase();
-            let outputBox = document.getElementById('chatOutputBox');
-            let liveCard = document.getElementById('assistantLiveCard');
-            let responseHTML = '';
+            let outputBox = document.getElementById('chatOutputBox')let liveCard =getElementById('assistantLiv
+                                                                                                 :root {
+  --bg: #020508;
+  --cyan: #38f2ff;
+  --cyan-dim: rgba(56, 242, 255, 0.35);
+  --red: #ff3b30;
+  --green: #22c55e;
+  --text: #e6fbff;
+}
 
-            if (lower.includes('text analysis') || lower.includes('understand')) {
-                responseHTML = `📄 <b>[Text Analysis Active]:</b><br>आप टेक्स्ट एनालाइज मोड में हैं। कोई भी पैराग्राफ या आर्टिकल यहाँ टाइप करें, Snaaya उसकी समरी तैयार करके देगी।`;
-            }
-            else if (lower.includes('web search') || lower.includes('real-time')) {
-                responseHTML = `🌐 <b>[Web Search Active]:</b><br>इंटरनेट पर ताज़ा जानकारी खोजी जा रही है। आप जो भी सवाल पूछेंगे, उसका सटीक जवाब मिलेगा।`;
-            }
-            else if (lower.includes('voice processing') || lower.includes('speech')) {
-                responseHTML = `🎙️ <b>[Voice Processing Active]:</b><br>स्पीच-टू-टेक्स्ट इंजन तैयार है। माइक बटन पर क्लिक करके बोलें।`;
-            }
-            else if (lower.includes('automation') || lower.includes('smart workflows')) {
-                responseHTML = `⚡ <b>[Automation Workflows]:</b><br>स्मार्ट ऑटोमेशन और बैकग्राउंड टास्क एक्टिव हैं। अपनी कमांड दें!`;
-            }
-            else if (lower.includes('creator hub') || lower.includes('image analysis') || lower.includes('create an image')) {
-                responseHTML = `🎨 <b>[Creator Hub / Image Studio]:</b><br>AI फोटो और वीडियो जनरेशन स्टूडियो खुला है। अपना प्रॉम्ट लिखें और शानदार तस्वीरें बनाएँ!`;
-            }
-            else if (lower.includes('file processing') || lower.includes('summarize a document')) {
-                responseHTML = `📁 <b>[File & PDF Processing]:</b><br>डॉक्यूमेंट, पीडीएफ या इमेज अपलोड करने के लिए नीचे दिए गए पिन (📎) आइकन पर क्लिक करें।`;
-            }
-            else if (lower.includes('save') || lower.includes('memory') || lower.includes('नोट')) {
-                localStorage.setItem('snaaya_custom_memory', text);
-                responseHTML = `🧠 <b>[Memory Center Saved]:</b><br>"${text}" को हमेशा के लिए सुरक्षित रूप से सेव कर लिया गया है!`;
-            }
-            else if (lower.includes('बाहर') || lower.includes('पहनूं') || lower.includes('dress') || lower.includes('outfit')) {
-                responseHTML = `👔 <b>Snaaya's Friend Style Advice:</b><br>अरे कमल! बाहर जाने के लिए डार्क जीन्स के साथ लाइट कलर की शर्ट और स्नीकर्स पहनो, बहुत शानदार लगोगे!`;
-            }
-            else {
-                responseHTML = `✨ <b>Snaaya AI Response:</b><br>आपकी कमांड: <b>"${text}"</b><br>यह सफलतापूर्वक प्रोसेस हो गई है। बताइए इस पर आगे क्या करना है?`;
-            }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
 
-            if (outputBox) outputBox.innerHTML = responseHTML;
-            if (liveCard) liveCard.innerHTML = `<b>Active Module:</b> ${text}<br><span style="color: var(--accent-green);">Ready & Working</span>`;
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 62% 45%, #07222b 0%, var(--bg) 68%);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
 
-            clearFilePreview();
-        }
+.app-shell {
+  width: min(1040px, 100%);
+  background: rgba(3, 9, 14, 0.92);
+  border: 1px solid var(--cyan-dim);
+  padding: 18px 22px 14px;
+  box-shadow: 0 0 40px rgba(0, 180, 216, 0.14);
+}
 
-        function startVoiceListener() {
-            const SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (SpeechAPI) {
-                try {
-                    const recognition = new SpeechAPI();
-                    recognition.lang = 'hi-IN';
-                    recognition.interimResults = false;
+.top-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
 
-                    recognition.onresult = function(event) {
-                        let spokenText = event.results[0][0].transcript;
-                        const outputBox = document.getElementById('chatOutputBox');
-                        if (outputBox) outputBox.innerHTML = `🎙️ <b>सुना गया:</b> "${spokenText}"`;
-                        processSnaayaCommand(spokenText);
-                    };
+.mode-pill {
+  display: inline-flex;
+  border: 1px solid var(--cyan-dim);
+  border-radius: 999px;
+  padding: 3px;
+  background: #051017;
+}
 
-                    recognition.start();
-                } catch(e) {
-                    console.log("Mic active");
+.mode-pill button,
+.gear-btn {
+  background: transparent;
+  color: #9bc4cf;
+  border: none;
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.mode-pill button.active {
+  background: rgba(56, 242, 255, 0.16);
+  color: var(--cyan);
+}
+
+.gear-btn {
+  border: 1px solid var(--cyan-dim);
+  padding: 5px 10px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.left-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.rail-item {
+  display: flex;
+  align-items: center;
+}
+
+.rail-btn {
+  width: 155px;
+  background: #06131c;
+  color: var(--cyan);
+  border: 1px solid var(--cyan-dim);
+  padding: 11px 14px;
+  text-align: left;
+  letter-spacing: 1.5px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  clip-path: polygon(0 0, 92% 0, 100% 28%, 100% 100%, 0 100%);
+}
+
+.rail-btn:hover {
+  background: rgba(56, 242, 255, 0.14);
+}
+
+.led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+.connector {
+  height: 2px;
+  flex: 1;
+  margin-left: -1px;
+}
+.c-white { background: #cbd5e1; }
+.c-green { background: #22c55e; }
+.c-red { background: #ef4444; }
+.c-cyan { background: #38f2ff; }
+
+.holo-panel {
+  border: 1.5px solid var(--cyan-dim);
+  background: linear-gradient(180deg, rgba(6, 24, 34, 0.72), rgba(2, 8, 13, 0.95));
+  clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px);
+  padding: 20px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.holo-stage {
+  position: relative;
+  width: min(340px, 100%);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.female-holo {
+  width: 100%;
+  height: 100%;
+}
+
+.holo-shape {
+  fill: rgba(56, 242, 255, 0.34);
+  stroke: rgba(165, 251, 255, 0.85);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 18px rgba(56, 242, 255, 0.75));
+  transform-origin: center;
+  animation: floatHolo 4.2s ease-in-out infinite;
+}
+
+.holo-mist {
+  fill: none;
+  stroke: rgba(215, 254, 255, 0.7);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px rgba(56, 242, 255, 0.9));
+}
+
+.holo-stage.listening .holo-shape {
+  filter: drop-shadow(0 0 26px rgba(34, 197, 94, 0.85));
+}
+
+.holo-stage.speaking .holo-shape {
+  animation: speakPulse 0.42s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 34px rgba(56, 242, 255, 1));
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.24) 4px
+  );
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.98rem;
+  color: #cbeff7;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+
+.action-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.terminate-btn {
+  background: rgba(255, 59, 48, 0.14);
+  color: #ff6b63;
+  border: 1px solid var(--red);
+  padding: 11px 36px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.mic-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #071923;
+  color: var(--cyan);
+  border: 1.5px solid var(--cyan);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.mic-btn.active {
+  background: var(--green);
+  color: #031109;
+  border-color: var(--green);
+}
+
+.caption-line {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  color: #8ab8c4;
+  text-align: center;
+  max-width: 520px;
+}
+
+.bottom-strip {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(56, 242, 255, 0.16);
+}
+
+.strip-btn {
+  background: transparent;
+  border: 1px solid var(--cyan-dim);
+  color: #9ec8d2;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: min(460px, 100%);
+  background: #07131c;
+  border: 1px solid var(--cyan);
+  padding: 18px;
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: var(--cyan);
+}
+
+.modal-top button {
+  background: none;
+  border: none;
+  color: #ff6b63;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.modal-body input,
+.modal-body textarea {
+  width: 100%;
+  margin-top: 6px;
+  margin-bottom: 10px;
+  padding: 9px;
+  background: #02080d;
+  color: var(--text);
+  border: 1px solid var(--cyan-dim);
+}
+
+.save-btn {
+  width: 100%;
+  padding: 10px;
+  background: var(--cyan);
+  color: #021017;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+
+@keyframes floatHolo {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-5px) scale(1.015); }
+}
+
+@keyframes speakPulse {
+  from { transform: scale(0.985); }
+  to { transform: scale(1.045); }
+}
+
+@media (max-width: 720px) {
+  .workspace { grid-template-columns: 1fr; }
+  .left-rail { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .connector { display: none; }
+  .rail-btn { width: auto; flex: 1 1 45%; }
                 }
-    <script>
-        window.addEventListener('online', updateNetworkStatus);
-        window.addEventListener('offline', updateNetworkStatus);
+            // GitHub Repo के साथ Vercel/Netlify पर deploy होने वाला serverless route:
+const API_URL = "/api/chat";
 
-        function updateNetworkStatus() {
-            const badge = document.getElementById('offlineBadge');
-            if (badge) badge.style.display = navigator.onLine ? 'none' : 'block';
-        }
-        updateNetworkStatus();
+const holoStage = document.getElementById("holoStage");
+const statusDot = document.getElementById("statusDot");
+const statusLabel = document.getElementById("statusLabel");
+const captionLine = document.getElementById("captionLine");
+const micBtn = document.getElementById("micBtn");
+const terminateBtn = document.getElementById("terminateBtn");
 
-        let isOwner = true;
-        let currentAttachedFile = null;
-        let isAutoListening = true;
+const modal = document.getElementById("drawerModal");
+const modalTitle = document.getElementById("drawerTitle");
+const modalContent = document.getElementById("drawerContent");
+const modalClose = document.getElementById("drawerClose");
 
-        // --- Core Command Processor ---
-        function openFeatureUI(actionType, isVoiceInput = false) {
-            let lower = actionType.toLowerCase();
-            let outputBox = document.getElementById('chatOutputBox');
-            let liveCard = document.getElementById('assistantLiveCard');
-            let replyText = '';
+let memory = JSON.parse(localStorage.getItem("stonic_mem") || "[]");
+let aiName = localStorage.getItem("stonic_ai_name") || "love";
+let systemPrompt =
+  localStorage.getItem("stonic_prompt") ||
+  "तुम एक शांत, समझदार और केयरिंग हिंदी/हिंग्लिश AI हो। छोटे और नैचुरल जवाब दो।";
+let endpointOverride = localStorage.getItem("stonic_api_url") || API_URL;
 
-            if (lower.includes('image analysis') || lower.includes('creator hub') || lower.includes('create an image') || lower.includes('photo')) {
-                replyText = "AI Photo aur Video Studio active hai. Apna prompt enter karein.";
-                outputBox.innerHTML = `
-                    <div style="background: rgba(168, 85, 247, 0.1); border: 1px solid var(--accent-purple); padding: 12px; border-radius: 12px;">
-                        <b style="color: var(--accent-purple); font-size: 14px;"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Photo & Video Studio</b>
-                        <p style="font-size: 11px; color: var(--text-muted); margin: 6px 0 10px 0;">Apna prompt likhein ya bolein:</p>
-                        <div style="display: flex; gap: 8px;">
-                            <input type="text" id="imagePromptInput" placeholder="Jaise: A cinematic portrait..." style="flex: 1; background: var(--panel-bg); border: 1px solid var(--border-color); color: #fff; padding: 8px; border-radius: 8px; font-size: 12px; outline: none;">
-                            <button onclick="generateAIImage()" style="background: var(--accent-purple); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;">Generate</button>
-                        </div>
-                        <div id="imageResultBox" style="margin-top: 10px; font-size: 11px; color: var(--accent-blue);"></div>
-                    </div>
-                `;
-            }
-            else if (lower.includes('text analysis') || lower.includes('understand') || lower.includes('code')) {
-                replyText = "Text aur Code Processing Studio active hai.";
-                outputBox.innerHTML = `
-                    <div style="background: rgba(56, 189, 248, 0.1); border: 1px solid var(--accent-blue); padding: 12px; border-radius: 12px;">
-                        <b style="color: var(--accent-blue); font-size: 14px;"><i class="fa-solid fa-code"></i> Text & Code Studio</b>
-                        <p style="font-size: 11px; color: var(--text-muted); margin: 6px 0 10px 0;">Apna code ya question yahan likhein:</p>
-                        <textarea id="codeAnalysisInput" rows="3" placeholder="Code yahan paste karein..." style="width: 100%; background: var(--panel-bg); border: 1px solid var(--border-color); color: #fff; padding: 8px; border-radius: 8px; font-size: 11px; outline: none; resize: none;"></textarea>
-                        <button onclick="runTextAnalysis()" style="margin-top: 8px; background: var(--accent-blue); color: #000; border: none; padding: 6px 14px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;">Analyze Now</button>
-                        <div id="analysisResultBox" style="margin-top: 8px; font-size: 11px; color: var(--text-main);"></div>
-                    </div>
-                `;
-            }
-            else if (lower.includes('memory center') || lower.includes('save to memory') || lower.includes('save') || lower.includes('yaad')) {
-                let savedData = localStorage.getItem('snaaya_custom_memory') || 'Koi memory saved nahi hai.';
-                if(actionType.includes('save') && actionType !== 'Memory Center') {
-                    localStorage.setItem('snaaya_custom_memory', actionType);
-                    savedData = actionType;
-                }
-                replyText = "Memory Center me data update ho gaya hai.";
-                outputBox.innerHTML = `
-                    <div style="background: rgba(34, 197, 94, 0.1); border: 1px solid var(--accent-green); padding: 12px; border-radius: 12px;">
-                        <b style="color: var(--accent-green); font-size: 14px;"><i class="fa-solid fa-brain"></i> Memory Center</b>
-                        <p style="font-size: 11px; color: var(--text-muted); margin: 6px 0 10px 0;">Saved Memory:</p>
-                        <div style="background: var(--panel-bg); padding: 8px; border-radius: 6px; font-size: 12px; color: #fff; margin-bottom: 8px;">${savedData}</div>
-                        <input type="text" id="memorySaveInput" placeholder="Naya number ya note likhein..." style="width: 100%; background: var(--panel-bg); border: 1px solid var(--border-color); color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 11px; outline: none; margin-bottom: 6px;">
-                        <button onclick="saveNewMemory()" style="background: var(--accent-green); color: #000; border: none; padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;">Save Data</button>
-                    </div>
-                `;
-            }
-            else if (lower.includes('bahar') || lower.includes('pahanu') || lower.includes('dress') || lower.includes('outfit')) {
-                replyText = "Kamal, aaj dark jeans aur light shirt ke sath white sneakers pahno, look best lagega!";
-                outputBox.innerHTML = `👔 <b>Snaaya's Friend Style Advice:</b><br>${replyText}`;
-            }
-            else {
-                replyText = `Snaaya AI ne aapka command receive kar liya hai: ${actionType}`;
-                outputBox.innerHTML = `<b>Snaaya AI:</b> "${actionType}" command execute ho gayi hai.`;
-            }
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+let listening = false;
 
-            if (liveCard) liveCard.innerHTML = `<b>Active Command:</b> ${actionType}<br><span style="color: var(--accent-green);">${isVoiceInput ? 'Voice Mode' : 'Type Mode'} Active</span>`;
+function setState(mode, label, caption) {
+  holoStage.classList.remove("listening", "speaking");
+  if (mode === "listening") {
+    holoStage.classList.add("listening");
+    statusDot.style.background = "#22c55e";
+    micBtn.classList.add("active");
+  } else if (mode === "speaking") {
+    holoStage.classList.add("speaking");
+    statusDot.style.background = "#38f2ff";
+    micBtn.classList.remove("active");
+  } else {
+    statusDot.style.background = "#38f2ff";
+    micBtn.classList.remove("active");
+  }
+  statusLabel.textContent = label;
+  if (caption) captionLine.textContent = caption;
+}
 
-            // Agar Voice se input aaya hai, tabhi AI bolegi
-            if (isVoiceInput && replyText) {
-                speakAudioResponse(replyText);
-            }
+if (SpeechRec) {
+  recognition = new SpeechRec();
+  recognition.lang = "hi-IN";
+  recognition.interimResults = false;
 
-            clearFilePreview();
-        }
+  recognition.onstart = () => {
+    listening = true;
+    setState("listening", `${aiName} is listening`, "बोलिए...");
+  };
 
-        // --- Speech Synthesis Helper (Only for Voice Input) ---
-        function speakAudioResponse(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                let cleanText = text.replace(/<[^>]*>?/gm, '');
-                let utterance = new SpeechSynthesisUtterance(cleanText);
-                utterance.lang = 'hi-IN';
-                window.speechSynthesis.speak(utterance);
-            }
-        }
+  recognition.onresult = async (e) => {
+    const text = e.results[0][0].transcript;
+    captionLine.textContent = `You: ${text}`;
+    await askAI(text);
+  };
 
-        function generateAIImage() {
-            let val = document.getElementById('imagePromptInput').value.trim();
-            let res = document.getElementById('imageResultBox');
-            if(val) {
-                res.innerHTML = `✨ <i>"${val}"</i> par AI image process ho rahi hai...`;
-            } else {
-                alert("Pehle prompt likhein!");
-            }
-        }
+  recognition.onerror = (e) => {
+    listening = false;
+    setState("idle", `${aiName} is listening`, `Mic error: ${e.error}`);
+  };
 
-        function runTextAnalysis() {
-            let val = document.getElementById('codeAnalysisInput').value.trim();
-            let res = document.getElementById('analysisResultBox');
-            if(val) {
-                res.innerHTML = `⚡ <b>Analysis Result:</b> Command successful!`;
-            } else {
-                alert("Pehle text dalein!");
-            }
-        }
+  recognition.onend = () => {
+    listening = false;
+    micBtn.classList.remove("active");
+  };
+}
 
-        function saveNewMemory() {
-            let val = document.getElementById('memorySaveInput').value.trim();
-            if(val) {
-                localStorage.setItem('snaaya_custom_memory', val);
-                alert("Memory save ho gayi!");
-                openFeatureUI('Memory Center', false);
-            }
-        }
+async function askAI(userMessage) {
+  memory.push({ role: "user", content: userMessage });
+  const history = memory.slice(-10);
 
-        // --- Silent Auto Voice Engine ---
-        function initContinuousVoice() {
-            const SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (SpeechAPI) {
-                try {
-                    const recognition = new SpeechAPI();
-                    recognition.lang = 'hi-IN';
-                    recognition.continuous = true;
-                    recognition.interimResults = false;
+  setState("speaking", `${aiName} is speaking`, "जवाब आ रहा है...");
 
-                    recognition.onresult = function(event) {
-                        let spokenText = event.results[event.results.length - 1][0].transcript.trim();
-                        const outputBox = document.getElementById('chatOutputBox');
-                        if (outputBox) outputBox.innerHTML = `🎙️ <b>Aawaz Suni Gayi:</b> "${spokenText}"`;
-                        // Voice input ke liye isVoiceInput = true pass hoga
-                        openFeatureUI(spokenText, true);
-                    };
+  try {
+    const res = await fetch(endpointOverride, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: userMessage,
+        systemPrompt,
+        history
+      })
+    });
 
-                    recognition.onerror = function(e) {
-                        if (isAutoListening) {
-                            setTimeout(() => { try { recognition.start(); } catch(err){} }, 1000);
-                        }
-                    };
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
-                    recognition.onend = function() {
-                        if (isAutoListening) {
-                            setTimeout(() => { try { recognition.start(); } catch(err){} }, 500);
-                        }
-                    };
+    const reply = data.reply || data.text || data.candidates?.[0]?.content?.parts?.[0]?.text || "कोई जवाब नहीं मिला।";
+    memory.push({ role: "assistant", content: reply });
+    localStorage.setItem("stonic_mem", JSON.stringify(memory));
 
-                    recognition.start();
-                } catch(e) {
-                    console.log("Auto Voice Active");
-                }
-            }
-        }
+    captionLine.textContent = `${aiName}: ${reply}`;
+    speak(reply);
+  } catch (err) {
+    setState("idle", `${aiName} is listening`, `API Error: ${err.message}`);
+  }
+}
 
-        function clearFilePreview() {
-            currentAttachedFile = null;
-            const previewTag = document.getElementById('filePreviewTag');
-            if (previewTag) previewTag.style.display = 'none';
-        }
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    setState("idle", `${aiName} is listening`, text);
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "hi-IN";
+  utter.onstart = () => setState("speaking", `${aiName} is speaking`, text);
+  utter.onend = () => setState("idle", `${aiName} is listening`, "Tap mic to start");
+  window.speechSynthesis.speak(utter);
+}
 
-        document.addEventListener('DOMContentLoaded', function() {
-            initContinuousVoice();
+micBtn.addEventListener("click", () => {
+  window.speechSynthesis?.cancel();
+  if (!recognition) {
+    const manual = prompt("Mic उपलब्ध नहीं है, टेक्स्ट लिखें:");
+    if (manual) askAI(manual);
+    return;
+  }
+  if (!listening) recognition.start();
+  else recognition.stop();
+});
 
-            const roleBadge = document.getElementById('userRoleBadge');
-            if (roleBadge) {
-                roleBadge.addEventListener('click', function() {
-                    isOwner = !isOwner;
-                    if (isOwner) {
-                        this.style.background = 'rgba(34,197,94,0.15)';
-                        this.style.color = 'var(--accent-green)';
-                        this.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Owner (Unlimited)';
-                    } else {
-                        this.style.background = 'rgba(168,85,247,0.15)';
-                        this.style.color = 'var(--accent-purple)';
-                        this.innerHTML = '<i class="fa-solid fa-user"></i> Guest Mode';
-                    }
-                });
-            }
+terminateBtn.addEventListener("click", () => {
+  recognition?.stop();
+  window.speechSynthesis?.cancel();
+  listening = false;
+  setState("idle", "terminated", "Session stopped");
+});
 
-            const pinBtn = document.getElementById('attachPinBtn');
-            const fileUploader = document.getElementById('fileUploader');
-            const previewTag = document.getElementById('filePreviewTag');
-            const fileNameText = document.getElementById('fileNameText');
+document.querySelectorAll(".rail-item").forEach((item) => {
+  item.addEventListener("click", () => {
+    const panel = item.dataset.panel;
+    modalTitle.textContent = panel.toUpperCase();
+    modal.hidden = false;
 
-            if (pinBtn && fileUploader) {
-                pinBtn.addEventListener('click', () => fileUploader.click());
-                fileUploader.addEventListener('change', (e) => {
-                    if (e.target.files && e.target.files[0]) {
-                        currentAttachedFile = e.target.files[0];
-                        if (fileNameText) fileNameText.innerText = currentAttachedFile.name;
-                        if (previewTag) previewTag.style.display = 'inline-block';
-                        document.getElementById('chatOutputBox').innerHTML = `📁 <b>File Attached:</b> "${currentAttachedFile.name}"`;
-                    }
-                });
-            }
+    if (panel === "memory") {
+      const list = memory.map((m) => `<p><b>${m.role}:</b> ${m.content}</p>`).join("") || "<p>खाली है</p>";
+      modalContent.innerHTML = `${list}<button class="save-btn" id="clearMemBtn">Clear Memory</button>`;
+      document.getElementById("clearMemBtn").onclick = () => {
+        memory = [];
+        localStorage.removeItem("stonic_mem");
+        modal.hidden = true;
+      };
+    } else if (panel === "character") {
+      modalContent.innerHTML = `
+        <label>Name</label>
+        <input id="cfgName" value="${aiName}" />
+        <label>System Prompt</label>
+        <textarea id="cfgPrompt" rows="4">${systemPrompt}</textarea>
+        <button class="save-btn" id="saveCharBtn">Save</button>
+      `;
+      document.getElementById("saveCharBtn").onclick = () => {
+        aiName = document.getElementById("cfgName").value.trim() || "love";
+        systemPrompt = document.getElementById("cfgPrompt").value.trim() || systemPrompt;
+        localStorage.setItem("stonic_ai_name", aiName);
+        localStorage.setItem("stonic_prompt", systemPrompt);
+        statusLabel.textContent = `${aiName} is listening`;
+        modal.hidden = true;
+      };
+    } else if (panel === "setting") {
+      modalContent.innerHTML = `
+        <label>Backend Endpoint</label>
+        <input id="cfgApi" value="${endpointOverride}" />
+        <button class="save-btn" id="saveApiBtn">Save Endpoint</button>
+      `;
+      document.getElementById("saveApiBtn").onclick = () => {
+        endpointOverride = document.getElementById("cfgApi").value.trim() || API_URL;
+        localStorage.setItem("stonic_api_url", endpointOverride);
+        modal.hidden = true;
+      };
+    } else {
+      modalContent.innerHTML = `<p>Voice Input (hi-IN), Speech Output, Local Memory, Serverless API Bridge (/api/chat)</p>`;
+    }
+  });
+});
 
-            document.querySelectorAll('[data-action]').forEach(el => {
-                el.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    let action = this.getAttribute('data-action');
-                    openFeatureUI(action, false);
-                });
-            });
+document.getElementById("quickSettings").addEventListener("click", () => {
+  document.querySelector('[data-panel="setting"]').click();
+});
+modalClose.addEventListener("click", () => (modal.hidden = true));
 
-            document.querySelectorAll('.core-item').forEach(item => {
-                item.addEventListener('click', function() {
-                    let titleEl = this.querySelector('.core-item-title');
-                    if (titleEl) {
-                        openFeatureUI(titleEl.innerText, false);
-                    }
-                });
-            });
-
-            const sendBtn = document.getElementById('sendMsgBtn');
-            const userInput = document.getElementById('userInputText');
-
-            function handleSend() {
-                let val = userInput.value.trim();
-                if (val || currentAttachedFile) {
-                    // Typing input ke liye isVoiceInput = false pass hoga
-                    openFeatureUI(val, false);
-                    userInput.value = '';
-                }
-            }
-import os
-from flask import Flask, request, jsonify
-from google import genai
-
-app = Flask(__name__)
-
-# Vercel पर सेव्ड Environment Variable से ऑटोमैटिक Gemini API Key लोड करना
-api_key = os.environ.get("GEMINI_API_KEY")
-
-# GenAI क्लाइंट को इनिशियलाइज़ करना
-client = genai.Client(api_key=api_key) if api_key else None
-
-@app.route('/api/chat', methods=['POST'])
-def handle_snaaya_backend():
-    if not client:
-        return jsonify({
-            "success": False, 
-            "error": "Gemini API Key Vercel पर सेट नहीं है! कृपया Vercel Settings में जाकर 'GEMINI_API_KEY' जोड़ें।"
-        }), 500
-
-    try:
-        data = request.get_json() or {}
-        user_prompt = data.get("prompt", "").strip()
-
-        if not user_prompt:
-            return jsonify({"success": False, "error": "कोई प्रॉम्प्ट प्राप्त नहीं हुआ।"}), 400
-
-        lower_prompt = user_prompt.lower()
-
-        # 1. सिस्टम स्टेटस या डायग्नोस्टिक्स कमांड के लिए
-        if "status" in lower_prompt or "system status" in lower_prompt:
-            return jsonify({
-                "success": True, 
-                "reply": "Snaaya Core Diagnostics: CPU Load 14% | Memory Optimal | Vercel Server & Python Backend: Online & Fully Synced."
-            })
-
-        # 2. व्हाट्सएप ऑटोमेशन या अन्य शॉर्टकट कमांड्स के लिए
-        if "whatsapp" in lower_prompt:
-            return jsonify({
-                "success": True, 
-                "reply": f"WhatsApp Automation Module: Command recognized -> '{user_prompt}'. (Ready for message dispatch protocol)."
-            })
-
-        # 3. बाकी सभी सामान्य प्रश्नों और AI चैट के लिए सीधे Gemini 2.5 Flash से कनेक्ट करना
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=f"You are Snaaya AI, a futuristic and helpful desktop assistant. Keep your answers concise, smart, and tech-themed. User query: {user_prompt}"
-        )
-
-        return jsonify({
-            "success": True, 
-            "reply": response.text
-        })
-
-    except Exception as e:
-        return jsonify({
-            "success": False, 
-            "reply": f"Snaaya Neural Error: {str(e)}"
-        })
-
-if __name__ == '__main__':
-    app.run(debug=True)
-    
-            if (sendBtn) sendBtn.addEventListener('click', handleSend);
-            if (userInput) {
-                userInput.addEventListener('keypress', (e) => {
-                    if (e.key === 'Enter') handleSend();
-                });
-            }
-        });
-    </script>
-    
+document.getElementById("modeNew").addEventListener("click", (e) => {
+  e.target.classList.add("active");
+  document.getElementById("modeClassic").classList.remove("active");
+  holoStage.style.filter = "none";
+});
+document.getElementById("modeClassic").addEventListener("click", (e) => {
+  e.target.classList.add("active");
+  document.getElementById("modeNew").classList.remove("active");
+  holoStage.style.filter = "hue-rotate(25deg) contrast(1.15)";
+});
+            
